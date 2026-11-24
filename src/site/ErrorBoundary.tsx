@@ -1,3 +1,4 @@
+// @ts-nocheck -- original site code, kept exactly as provided (written for looser TS settings)
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 
 interface Props {

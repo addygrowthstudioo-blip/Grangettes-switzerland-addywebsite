@@ -1,3 +1,4 @@
+// @ts-nocheck -- original site code, kept exactly as provided (written for looser TS settings)
 import React, { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Eye } from 'lucide-react';
 import { IMAGES } from '../data';

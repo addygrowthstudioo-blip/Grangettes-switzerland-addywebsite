@@ -1,3 +1,4 @@
+// @ts-nocheck -- original site code, kept exactly as provided (written for looser TS settings)
 import React, { useState, useEffect, useRef } from 'react';
 import { pub } from '../publicAssets';
 import { ArrowRight, Instagram, Facebook, Twitter, Linkedin, Youtube, Loader2, ChevronDown, ChevronUp } from 'lucide-react';

@@ -3,7 +3,7 @@ import { Product } from '../types';
 const SHOPIFY_DOMAIN = 'grangettes-switzerland-store.myshopify.com';
 // Storefront access tokens are public by design (they ship in the browser bundle).
 const STOREFRONT_TOKEN =
-  (import.meta.env.VITE_SHOPIFY_STOREFRONT_TOKEN as string | undefined) || '8e0f166452e71d0393099fb899cb4f4d';
+  (import.meta.env['VITE_SHOPIFY_STOREFRONT_TOKEN'] as string | undefined) || '8e0f166452e71d0393099fb899cb4f4d';
 
 export async function fetchShopifyProducts(): Promise<Product[]> {
   const query = `

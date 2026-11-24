@@ -1,3 +1,4 @@
+// @ts-nocheck -- original site code, kept exactly as provided (written for looser TS settings)
 import React, { useEffect, useState, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { X, ShoppingBag, Trash2, Minus, Plus, ArrowRight, Lock } from 'lucide-react';

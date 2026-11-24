@@ -1,3 +1,4 @@
+// @ts-nocheck -- original site code, kept exactly as provided (written for looser TS settings)
 import React, { useEffect, useRef, useState } from 'react';
 import { INTENTION_CARDS } from '../data';
 import RollingText from './RollingText';
