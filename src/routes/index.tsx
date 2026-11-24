@@ -1,23 +1,39 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { lazy, Suspense, useEffect, useState } from "react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+// The Grangettes site (src/site) is a browser-only app (Lenis smooth scroll, motion,
+// confetti, window-driven sections), so it mounts after hydration.
+const SiteApp = lazy(() => import("@/site/SiteRoot"));
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Grangettes Switzerland — Swiss Skincare" },
+      {
+        name: "description",
+        content:
+          "Fewer products. Better skin. High-performance Swiss skincare: face creams, eye contour gel, cleansing lotion and body milk.",
+      },
+      { property: "og:title", content: "Grangettes Switzerland — Swiss Skincare" },
+      {
+        property: "og:description",
+        content: "High-performance Swiss skincare crafted with total transparency and zero compromise.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  if (!mounted) return <div className="min-h-screen bg-white" />;
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <SiteApp />
+    </Suspense>
   );
 }
