@@ -1,0 +1,6 @@
+{
+  "name": "AQUA: Skincare",
+  "description": "A premium, editorial skincare brand experience featuring smooth parallax scroll animations, interactive hover reveal grids, product filters, a responsive shopping cart, and quick-view selectors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
