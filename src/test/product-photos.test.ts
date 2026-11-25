@@ -49,6 +49,17 @@ const uploadedPhotoProducts = [
       'purifying_face_gel_4.png',
     ],
   },
+  {
+    index: 4,
+    id: 'regenerating-body-milk',
+    name: 'Regenerating body milk',
+    photos: [
+      'regenerating_body_milk_1.png',
+      'regenerating_body_milk_2.png',
+      'regenerating_body_milk_3.png',
+      'regenerating_body_milk_4.png',
+    ],
+  },
 ];
 
 describe.each(uploadedPhotoProducts)('$name uploaded photos', ({ index, id, name, photos }) => {
@@ -88,7 +99,7 @@ describe.each(uploadedPhotoProducts)('$name uploaded photos', ({ index, id, name
 
 describe('products without uploaded photos', () => {
   it('keeps the live catalog photos untouched', () => {
-    for (const product of PRODUCTS.slice(4)) {
+    for (const product of PRODUCTS.slice(5)) {
       expect(applyUploadedProductPhotos(product)).toBe(product);
     }
   });

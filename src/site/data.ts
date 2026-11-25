@@ -16,6 +16,10 @@ import purifyingPhoto1 from './media/purifying_face_gel_1.png.asset.json';
 import purifyingPhoto2 from './media/purifying_face_gel_2.png.asset.json';
 import purifyingPhoto3 from './media/purifying_face_gel_3.png.asset.json';
 import purifyingPhoto4 from './media/purifying_face_gel_4.png.asset.json';
+import bodyMilkPhoto1 from './media/regenerating_body_milk_1.png.asset.json';
+import bodyMilkPhoto2 from './media/regenerating_body_milk_2.png.asset.json';
+import bodyMilkPhoto3 from './media/regenerating_body_milk_3.png.asset.json';
+import bodyMilkPhoto4 from './media/regenerating_body_milk_4.png.asset.json';
 
 // Import image assets directly for Vite bundling
 // Original bundled AQUA images could not be recovered (the files on the old site are corrupted),
@@ -159,13 +163,13 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewsCount: 27,
     category: 'bodycare',
-    image: 'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/lait_regenerant_corps_2.png?v=1684221460',
-    hoverImage: 'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/lait_regenerant_corps_3.jpg?v=1684226161',
+    image: bodyMilkPhoto1.url,
+    hoverImage: bodyMilkPhoto2.url,
     images: [
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/lait_regenerant_corps_2.png?v=1684221460',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/lait_regenerant_corps_3.jpg?v=1684226161',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/lait_regenerant_corps_4.jpg?v=1684226161',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/lait_regenerant_corps_1.png?v=1684221460'
+      bodyMilkPhoto1.url,
+      bodyMilkPhoto2.url,
+      bodyMilkPhoto3.url,
+      bodyMilkPhoto4.url
     ],
     description: 'A lightweight yet deeply hydrating body milk that absorbs quickly to restore skin supple elasticity and radiance.',
     size: 'Default Title',
@@ -200,7 +204,7 @@ export const PRODUCTS: Product[] = [
 // Uploaded photos stay authoritative even when the live catalog refreshes.
 // Products whose photos the owner supplied. Those uploads stay authoritative
 // even when the live catalog refreshes.
-const UPLOADED_PHOTO_PRODUCT_IDS = new Set(['anti-ageing-face-cream', 'eye-contour-gel', 'soothing-face-cream', 'purifying-face-gel']);
+const UPLOADED_PHOTO_PRODUCT_IDS = new Set(['anti-ageing-face-cream', 'eye-contour-gel', 'soothing-face-cream', 'purifying-face-gel', 'regenerating-body-milk']);
 
 export function applyUploadedProductPhotos(product: Product): Product {
   const normalize = (name: string) => name.toLowerCase().replace(/[-\s]+/g, ' ').trim();
