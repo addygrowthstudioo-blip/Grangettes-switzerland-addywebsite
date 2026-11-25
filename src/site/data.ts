@@ -1,5 +1,9 @@
 import { Product, Testimonial, BlogPost } from './types';
 import { pub } from './publicAssets';
+import antiAgeingPhoto1 from './media/anti-ageing_face_cream_1.png.asset.json';
+import antiAgeingPhoto2 from './media/anti-ageing_face_cream_2.png.asset.json';
+import antiAgeingPhoto3 from './media/anti-ageing_face_cream_3.png.asset.json';
+import antiAgeingPhoto4 from './media/anti-ageing_face_cream_4.png.asset.json';
 
 // Import image assets directly for Vite bundling
 // Original bundled AQUA images could not be recovered (the files on the old site are corrupted),
@@ -51,13 +55,13 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewsCount: 24,
     category: 'skincare',
-    image: 'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/Instagram_Post_6_A.jpg?v=1718805063',
-    hoverImage: 'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/creme_anti_age_visage_1.jpg?v=1684225861',
+    image: antiAgeingPhoto1.url,
+    hoverImage: antiAgeingPhoto2.url,
     images: [
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/Instagram_Post_6_A.jpg?v=1718805063',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/creme_anti_age_visage_1.jpg?v=1684225861',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/03_-_papaine_definition.jpg?v=1718804449',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/creme_anti_age_visage.png?v=1683213818'
+      antiAgeingPhoto1.url,
+      antiAgeingPhoto2.url,
+      antiAgeingPhoto3.url,
+      antiAgeingPhoto4.url
     ],
     description: 'An advanced anti-ageing cream formulated to visibly reduce fine lines and wrinkles while intensely hydrating the skin.',
     size: 'Default Title',
@@ -180,6 +184,18 @@ export const PRODUCTS: Product[] = [
     benefits: ['Removes waterproof makeup', 'Soothes and hydrates skin', 'Leaves skin feeling fresh and clean']
   }
 ];
+
+// Uploaded photos stay authoritative even when the live catalog refreshes.
+export function applyUploadedProductPhotos(product: Product): Product {
+  const uploadedProduct = PRODUCTS[0];
+  if (!uploadedProduct) return product;
+  const normalize = (name: string) => name.toLowerCase().replace(/[-\s]+/g, ' ').trim();
+  const matches = product.id === uploadedProduct.id
+    || (Boolean(product.variantId) && product.variantId === uploadedProduct.variantId)
+    || normalize(product.name) === normalize(uploadedProduct.name);
+  if (!matches) return product;
+  return { ...product, image: uploadedProduct.image, hoverImage: uploadedProduct.hoverImage, images: uploadedProduct.images ?? [] };
+}
 
 export const TESTIMONIALS: Testimonial[] = [
   {

@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Apply uploaded product-photo overrides in the catalog provider after live refreshes so every product view retains the same approved photos.

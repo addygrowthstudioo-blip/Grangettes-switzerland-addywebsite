@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Product } from './types';
-import { PRODUCTS as initialProducts } from './data';
+import { PRODUCTS as initialProducts, applyUploadedProductPhotos } from './data';
 import { fetchShopifyProducts } from './lib/shopify';
 
 const CatalogContext = createContext<Product[]>(initialProducts);
@@ -14,7 +14,7 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
     fetchShopifyProducts()
       .then((fetched) => {
         if (fetched && fetched.length > 0) {
-          setProducts(fetched);
+          setProducts(fetched.map(applyUploadedProductPhotos));
         }
       })
       .catch((err) => {
