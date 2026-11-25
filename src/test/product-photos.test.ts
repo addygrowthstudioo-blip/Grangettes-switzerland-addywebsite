@@ -1,32 +1,73 @@
 import { describe, expect, it } from 'vitest';
 import { PRODUCTS, applyUploadedProductPhotos } from '@/site/data';
 
-describe('Anti ageing face cream uploaded photos', () => {
-  it('uses exactly the four numbered uploads in order for the first product', () => {
-    const product = PRODUCTS[0];
-    expect(product?.id).toBe('anti-ageing-face-cream');
-    expect(product?.images?.map((url) => url.split('/').at(-1))).toEqual([
+const photoNames = (product: { images?: string[] }) =>
+  (product.images ?? []).map((url) => url.split('/').at(-1));
+
+const uploadedPhotoProducts = [
+  {
+    index: 0,
+    id: 'anti-ageing-face-cream',
+    name: 'Anti ageing face cream',
+    photos: [
       'anti-ageing_face_cream_1.png',
       'anti-ageing_face_cream_2.png',
       'anti-ageing_face_cream_3.png',
       'anti-ageing_face_cream_4.png',
-    ]);
-    expect(product?.image).toBe(product?.images?.[0]);
-    expect(product?.hoverImage).toBe(product?.images?.[1]);
+    ],
+  },
+  {
+    index: 1,
+    id: 'eye-contour-gel',
+    name: 'Eye contour gel',
+    photos: [
+      'eye_contour_gel_1.png',
+      'eye_contour_gel_2.png',
+      'eye_contour_gel_3.png',
+      'eye_contour_gel_4.png',
+    ],
+  },
+];
+
+describe.each(uploadedPhotoProducts)('$name uploaded photos', ({ index, id, name, photos }) => {
+  it('uses exactly the four numbered uploads in order', () => {
+    const product = PRODUCTS[index];
+    if (!product) throw new Error(`Product ${id} is missing`);
+    expect(product.id).toBe(id);
+    expect(photoNames(product)).toEqual(photos);
+    expect(product.image).toBe(product.images?.[0]);
+    expect(product.hoverImage).toBe(product.images?.[1]);
   });
 
   it('preserves uploaded photos when the live catalog refreshes', () => {
-    const product = PRODUCTS[0];
-    if (!product) throw new Error('First product is missing');
-    const refreshed = applyUploadedProductPhotos({ ...product, id: 'live-id', name: 'Anti ageing face cream', image: 'old-photo', hoverImage: 'old-hover', images: [] });
+    const product = PRODUCTS[index];
+    if (!product) throw new Error(`Product ${id} is missing`);
+    const refreshed = applyUploadedProductPhotos({
+      ...product,
+      id: 'live-id',
+      name,
+      image: 'old-photo',
+      hoverImage: 'old-hover',
+      images: [],
+    });
     expect(refreshed.images).toEqual(product.images);
     expect(refreshed.image).toBe(product.image);
+    expect(refreshed.hoverImage).toBe(product.hoverImage);
   });
 
-  it('does not assign the first product photos to any other product', () => {
-    for (const product of PRODUCTS.slice(1)) {
+  it('does not give its photos to any other product', () => {
+    for (const [i, product] of PRODUCTS.entries()) {
+      if (i === index) continue;
+      expect(photoNames(applyUploadedProductPhotos(product))).toEqual(photoNames(product));
+      expect(photoNames(product)).not.toEqual(photos);
+    }
+  });
+});
+
+describe('products without uploaded photos', () => {
+  it('keeps the live catalog photos untouched', () => {
+    for (const product of PRODUCTS.slice(2)) {
       expect(applyUploadedProductPhotos(product)).toBe(product);
-      expect(product.images).not.toEqual(PRODUCTS[0]?.images);
     }
   });
 });

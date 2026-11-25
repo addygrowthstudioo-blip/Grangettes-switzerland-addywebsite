@@ -4,6 +4,10 @@ import antiAgeingPhoto1 from './media/anti-ageing_face_cream_1.png.asset.json';
 import antiAgeingPhoto2 from './media/anti-ageing_face_cream_2.png.asset.json';
 import antiAgeingPhoto3 from './media/anti-ageing_face_cream_3.png.asset.json';
 import antiAgeingPhoto4 from './media/anti-ageing_face_cream_4.png.asset.json';
+import eyeContourPhoto1 from './media/eye_contour_gel_1.png.asset.json';
+import eyeContourPhoto2 from './media/eye_contour_gel_2.png.asset.json';
+import eyeContourPhoto3 from './media/eye_contour_gel_3.png.asset.json';
+import eyeContourPhoto4 from './media/eye_contour_gel_4.png.asset.json';
 
 // Import image assets directly for Vite bundling
 // Original bundled AQUA images could not be recovered (the files on the old site are corrupted),
@@ -78,13 +82,13 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsCount: 31,
     category: 'skincare',
-    image: 'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/gel_contour_des_yeux_5.jpg?v=1684226106',
-    hoverImage: 'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/gel_contour_des_yeux_1.png?v=1684221522',
+    image: eyeContourPhoto1.url,
+    hoverImage: eyeContourPhoto2.url,
     images: [
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/gel_contour_des_yeux_5.jpg?v=1684226106',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/gel_contour_des_yeux_1.png?v=1684221522',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/gel_contour_des_yeux_4.jpg?v=1684226106',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/gel_contour_des_yeux_6.jpg?v=1684952410'
+      eyeContourPhoto1.url,
+      eyeContourPhoto2.url,
+      eyeContourPhoto3.url,
+      eyeContourPhoto4.url
     ],
     description: 'A refreshing eye gel that targets dark circles, puffiness, and fine lines around the delicate eye contour.',
     size: 'Default Title',
@@ -186,14 +190,19 @@ export const PRODUCTS: Product[] = [
 ];
 
 // Uploaded photos stay authoritative even when the live catalog refreshes.
+// Products whose photos the owner supplied. Those uploads stay authoritative
+// even when the live catalog refreshes.
+const UPLOADED_PHOTO_PRODUCT_IDS = new Set(['anti-ageing-face-cream', 'eye-contour-gel']);
+
 export function applyUploadedProductPhotos(product: Product): Product {
-  const uploadedProduct = PRODUCTS[0];
-  if (!uploadedProduct) return product;
   const normalize = (name: string) => name.toLowerCase().replace(/[-\s]+/g, ' ').trim();
-  const matches = product.id === uploadedProduct.id
-    || (Boolean(product.variantId) && product.variantId === uploadedProduct.variantId)
-    || normalize(product.name) === normalize(uploadedProduct.name);
-  if (!matches) return product;
+  const uploadedProduct = PRODUCTS.find(
+    (candidate) =>
+      product.id === candidate.id
+      || (Boolean(product.variantId) && product.variantId === candidate.variantId)
+      || normalize(product.name) === normalize(candidate.name)
+  );
+  if (!uploadedProduct || !UPLOADED_PHOTO_PRODUCT_IDS.has(uploadedProduct.id)) return product;
   return { ...product, image: uploadedProduct.image, hoverImage: uploadedProduct.hoverImage, images: uploadedProduct.images ?? [] };
 }
 
