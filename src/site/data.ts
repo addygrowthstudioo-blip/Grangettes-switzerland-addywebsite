@@ -8,6 +8,10 @@ import eyeContourPhoto1 from './media/eye_contour_gel_1.png.asset.json';
 import eyeContourPhoto2 from './media/eye_contour_gel_2.png.asset.json';
 import eyeContourPhoto3 from './media/eye_contour_gel_3.png.asset.json';
 import eyeContourPhoto4 from './media/eye_contour_gel_4.png.asset.json';
+import soothingPhoto1 from './media/soothing_face_cream_1.png.asset.json';
+import soothingPhoto2 from './media/soothing_face_cream_2.png.asset.json';
+import soothingPhoto3 from './media/soothing_face_cream_3.png.asset.json';
+import soothingPhoto4 from './media/soothing_face_cream_4.png.asset.json';
 
 // Import image assets directly for Vite bundling
 // Original bundled AQUA images could not be recovered (the files on the old site are corrupted),
@@ -105,13 +109,13 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewsCount: 18,
     category: 'skincare',
-    image: 'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/creme_apaisante_visage_3.png?v=1718805449',
-    hoverImage: 'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/creme_apaisante_visage_1.png?v=1718805456',
+    image: soothingPhoto1.url,
+    hoverImage: soothingPhoto2.url,
     images: [
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/creme_apaisante_visage_3.png?v=1718805449',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/creme_apaisante_visage_1.png?v=1718805456',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/creme_apaisante_visage_4.jpg?v=1718805449',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/creme_apaisante_visage.png?v=1683213883'
+      soothingPhoto1.url,
+      soothingPhoto2.url,
+      soothingPhoto3.url,
+      soothingPhoto4.url
     ],
     description: 'A deeply nourishing and soothing face cream designed to calm redness, restore natural barrier function, and provide long-lasting comfort.',
     size: 'Default Title',
@@ -192,7 +196,7 @@ export const PRODUCTS: Product[] = [
 // Uploaded photos stay authoritative even when the live catalog refreshes.
 // Products whose photos the owner supplied. Those uploads stay authoritative
 // even when the live catalog refreshes.
-const UPLOADED_PHOTO_PRODUCT_IDS = new Set(['anti-ageing-face-cream', 'eye-contour-gel']);
+const UPLOADED_PHOTO_PRODUCT_IDS = new Set(['anti-ageing-face-cream', 'eye-contour-gel', 'soothing-face-cream']);
 
 export function applyUploadedProductPhotos(product: Product): Product {
   const normalize = (name: string) => name.toLowerCase().replace(/[-\s]+/g, ' ').trim();
