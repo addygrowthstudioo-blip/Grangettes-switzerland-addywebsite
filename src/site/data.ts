@@ -12,6 +12,10 @@ import soothingPhoto1 from './media/soothing_face_cream_1.png.asset.json';
 import soothingPhoto2 from './media/soothing_face_cream_2.png.asset.json';
 import soothingPhoto3 from './media/soothing_face_cream_3.png.asset.json';
 import soothingPhoto4 from './media/soothing_face_cream_4.png.asset.json';
+import purifyingPhoto1 from './media/purifying_face_gel_1.png.asset.json';
+import purifyingPhoto2 from './media/purifying_face_gel_2.png.asset.json';
+import purifyingPhoto3 from './media/purifying_face_gel_3.png.asset.json';
+import purifyingPhoto4 from './media/purifying_face_gel_4.png.asset.json';
 
 // Import image assets directly for Vite bundling
 // Original bundled AQUA images could not be recovered (the files on the old site are corrupted),
@@ -132,13 +136,13 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsCount: 42,
     category: 'skincare',
-    image: 'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/gel_purifiant_visage_1.png?v=1718805264',
-    hoverImage: 'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/Post_1_A.jpg?v=1718805235',
+    image: purifyingPhoto1.url,
+    hoverImage: purifyingPhoto2.url,
     images: [
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/gel_purifiant_visage_1.png?v=1718805264',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/Post_1_A.jpg?v=1718805235',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/gel_purifiant_visage_2.png?v=1718805264',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/gel_purifiant_visage.png?v=1683213328'
+      purifyingPhoto1.url,
+      purifyingPhoto2.url,
+      purifyingPhoto3.url,
+      purifyingPhoto4.url
     ],
     description: 'A deep-cleansing face gel that purifies pores and balances oil production for a clear, matte complexion.',
     size: 'Default Title',
@@ -196,7 +200,7 @@ export const PRODUCTS: Product[] = [
 // Uploaded photos stay authoritative even when the live catalog refreshes.
 // Products whose photos the owner supplied. Those uploads stay authoritative
 // even when the live catalog refreshes.
-const UPLOADED_PHOTO_PRODUCT_IDS = new Set(['anti-ageing-face-cream', 'eye-contour-gel', 'soothing-face-cream']);
+const UPLOADED_PHOTO_PRODUCT_IDS = new Set(['anti-ageing-face-cream', 'eye-contour-gel', 'soothing-face-cream', 'purifying-face-gel']);
 
 export function applyUploadedProductPhotos(product: Product): Product {
   const normalize = (name: string) => name.toLowerCase().replace(/[-\s]+/g, ' ').trim();

@@ -38,6 +38,17 @@ const uploadedPhotoProducts = [
       'soothing_face_cream_4.png',
     ],
   },
+  {
+    index: 3,
+    id: 'purifying-face-gel',
+    name: 'purifying face gel',
+    photos: [
+      'purifying_face_gel_1.png',
+      'purifying_face_gel_2.png',
+      'purifying_face_gel_3.png',
+      'purifying_face_gel_4.png',
+    ],
+  },
 ];
 
 describe.each(uploadedPhotoProducts)('$name uploaded photos', ({ index, id, name, photos }) => {
@@ -77,7 +88,7 @@ describe.each(uploadedPhotoProducts)('$name uploaded photos', ({ index, id, name
 
 describe('products without uploaded photos', () => {
   it('keeps the live catalog photos untouched', () => {
-    for (const product of PRODUCTS.slice(3)) {
+    for (const product of PRODUCTS.slice(4)) {
       expect(applyUploadedProductPhotos(product)).toBe(product);
     }
   });
