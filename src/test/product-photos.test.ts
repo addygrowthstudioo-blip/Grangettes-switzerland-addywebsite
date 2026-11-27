@@ -60,10 +60,21 @@ const uploadedPhotoProducts = [
       'regenerating_body_milk_4.png',
     ],
   },
+  {
+    index: 5,
+    id: 'makeup-cleansing-face-lotion',
+    name: 'Make-up cleansing face lotion',
+    photos: [
+      'cleansing_lotion_bottle.webp',
+      'cleansing_lotion_model.webp',
+      'cleansing_lotion_texture.webp',
+      'cleansing_lotion_supplied_packaging.webp',
+    ],
+  },
 ];
 
 describe.each(uploadedPhotoProducts)('$name uploaded photos', ({ index, id, name, photos }) => {
-  it('uses exactly the four numbered uploads in order', () => {
+  it('uses exactly the matching uploads in order', () => {
     const product = PRODUCTS[index];
     if (!product) throw new Error(`Product ${id} is missing`);
     expect(product.id).toBe(id);
@@ -99,8 +110,9 @@ describe.each(uploadedPhotoProducts)('$name uploaded photos', ({ index, id, name
 
 describe('products without uploaded photos', () => {
   it('keeps the live catalog photos untouched', () => {
-    for (const product of PRODUCTS.slice(5)) {
-      expect(applyUploadedProductPhotos(product)).toBe(product);
-    }
+    const product = PRODUCTS[0];
+    if (!product) throw new Error('Missing reference product');
+    const unknownProduct = { ...product, id: 'unrelated-product', variantId: 'unrelated-variant', name: 'Unrelated product' };
+    expect(applyUploadedProductPhotos(unknownProduct)).toBe(unknownProduct);
   });
 });

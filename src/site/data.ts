@@ -20,6 +20,10 @@ import bodyMilkPhoto1 from './media/regenerating_body_milk_1.png.asset.json';
 import bodyMilkPhoto2 from './media/regenerating_body_milk_2.png.asset.json';
 import bodyMilkPhoto3 from './media/regenerating_body_milk_3.png.asset.json';
 import bodyMilkPhoto4 from './media/regenerating_body_milk_4.png.asset.json';
+import lotionBottle from './media/cleansing_lotion_bottle.webp.asset.json';
+import lotionModel from './media/cleansing_lotion_model.webp.asset.json';
+import lotionTexture from './media/cleansing_lotion_texture.webp.asset.json';
+import lotionPackaging from './media/cleansing_lotion_supplied_packaging.webp.asset.json';
 
 // Import image assets directly for Vite bundling
 // Original bundled AQUA images could not be recovered (the files on the old site are corrupted),
@@ -186,12 +190,13 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewsCount: 11,
     category: 'skincare',
-    image: 'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/lotion_demaquillante_visage_2.png?v=1684221405',
-    hoverImage: 'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/lotion_demaquillante_visage_1.png?v=1684221405',
+    image: lotionBottle.url,
+    hoverImage: lotionModel.url,
     images: [
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/lotion_demaquillante_visage_2.png?v=1684221405',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/lotion_demaquillante_visage_1.png?v=1684221405',
-      'https://cdn.shopify.com/s/files/1/0679/8721/0557/files/lotion_demaquillante_visage.png?v=1685545696'
+      lotionBottle.url,
+      lotionModel.url,
+      lotionTexture.url,
+      lotionPackaging.url
     ],
     description: 'A gentle yet effective face lotion designed to effortlessly remove makeup while cleansing and refreshing your skin.',
     size: 'Default Title',
@@ -204,7 +209,7 @@ export const PRODUCTS: Product[] = [
 // Uploaded photos stay authoritative even when the live catalog refreshes.
 // Products whose photos the owner supplied. Those uploads stay authoritative
 // even when the live catalog refreshes.
-const UPLOADED_PHOTO_PRODUCT_IDS = new Set(['anti-ageing-face-cream', 'eye-contour-gel', 'soothing-face-cream', 'purifying-face-gel', 'regenerating-body-milk']);
+const UPLOADED_PHOTO_PRODUCT_IDS = new Set(['anti-ageing-face-cream', 'eye-contour-gel', 'soothing-face-cream', 'purifying-face-gel', 'regenerating-body-milk', 'makeup-cleansing-face-lotion']);
 
 export function applyUploadedProductPhotos(product: Product): Product {
   const normalize = (name: string) => name.toLowerCase().replace(/[-\s]+/g, ' ').trim();
