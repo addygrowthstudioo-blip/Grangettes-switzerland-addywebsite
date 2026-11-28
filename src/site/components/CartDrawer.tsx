@@ -7,6 +7,8 @@ import RollingText from './RollingText';
 import { useCatalog } from '../CatalogContext';
 import { createShopifyCheckout } from '../lib/shopify';
 import confetti from 'canvas-confetti';
+import { Volume2, VolumeX } from 'lucide-react';
+import { isSoundOn, setSoundOn, playMilestoneSparkle } from '../sounds';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -43,6 +45,8 @@ export default function CartDrawer({
   }, 0);
 
   const prevSubtotal = useRef(subtotal);
+  const [soundOn, setSoundOnState] = useState(true);
+  useEffect(() => setSoundOnState(isSoundOn()), []);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -111,6 +115,7 @@ export default function CartDrawer({
   };
 
   const triggerConfetti = () => {
+    playMilestoneSparkle();
     try {
       confetti({
         particleCount: 80,
@@ -216,12 +221,21 @@ export default function CartDrawer({
                   {cart.reduce((acc, i) => acc + i.quantity, 0)}
                 </span>
               </div>
+              <div className="flex items-center gap-1">
+              <button
+                onClick={() => { const n = !soundOn; setSoundOn(n); setSoundOnState(n); }}
+                aria-label={soundOn ? 'Turn sounds off' : 'Turn sounds on'}
+                className="p-1.5 hover:bg-zinc-200/60 rounded-full transition-colors cursor-pointer"
+              >
+                {soundOn ? <Volume2 className="w-4.5 h-4.5" /> : <VolumeX className="w-4.5 h-4.5" />}
+              </button>
               <button
                 onClick={onClose}
                 className="p-1.5 hover:bg-zinc-200/60 rounded-full transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
+              </div>
             </div>
 
             {/* Progress Bar Area */}

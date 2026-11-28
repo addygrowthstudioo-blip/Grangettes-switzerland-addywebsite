@@ -21,6 +21,7 @@ import {
 import { Product, CartItem } from './types';
 import { INTENTION_CARDS, IMAGES } from './data';
 import { useCatalog } from './CatalogContext';
+import { playAddChime } from './sounds';
 
 // Subcomponents
 import Navbar from './components/Navbar';
@@ -217,6 +218,7 @@ export default function App() {
 
   // Cart Operations
   const handleAddToCart = (product: Product, size: string, quantity: number) => {
+    playAddChime();
     setCart((prev) => {
       const existingIdx = prev.findIndex(
         (item) => item.product.id === product.id && item.selectedSize === size
