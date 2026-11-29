@@ -1,3 +1,4 @@
+import { assetUrl } from './assetUrl';
 // Maps the original /public file paths used across the site (e.g. "/HERO SECTION IMAGE 1.png")
 // to their CDN-hosted Lovable Asset URLs. Unknown paths are returned unchanged.
 type AssetPointer = { url: string; original_filename: string };
@@ -24,7 +25,7 @@ const normalize = (p: string) => {
 const MAP: Record<string, string> = {};
 for (const [file, pointer] of Object.entries(pointers)) {
   const name = file.split('/').pop()!.replace(/\.asset\.json$/, '');
-  MAP[normalize(name)] = pointer.url;
+  MAP[normalize(name)] = assetUrl(pointer.url);
 }
 
 // Aliases where the uploaded file name differs from the name used in code

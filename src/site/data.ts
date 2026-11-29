@@ -1,3 +1,4 @@
+import { assetUrl } from './assetUrl';
 import { Product, Testimonial, BlogPost } from './types';
 import { pub } from './publicAssets';
 import antiAgeingPhoto1 from './media/anti-ageing_face_cream_1.png.asset.json';
@@ -75,13 +76,13 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewsCount: 24,
     category: 'skincare',
-    image: antiAgeingPhoto1.url,
-    hoverImage: antiAgeingPhoto2.url,
+    image: assetUrl(antiAgeingPhoto1.url),
+    hoverImage: assetUrl(antiAgeingPhoto2.url),
     images: [
-      antiAgeingPhoto1.url,
-      antiAgeingPhoto2.url,
-      antiAgeingPhoto3.url,
-      antiAgeingPhoto4.url
+      assetUrl(antiAgeingPhoto1.url),
+      assetUrl(antiAgeingPhoto2.url),
+      assetUrl(antiAgeingPhoto3.url),
+      assetUrl(antiAgeingPhoto4.url)
     ],
     description: 'An advanced anti-ageing cream formulated to visibly reduce fine lines and wrinkles while intensely hydrating the skin.',
     size: 'Default Title',
@@ -98,13 +99,13 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsCount: 31,
     category: 'skincare',
-    image: eyeContourPhoto1.url,
-    hoverImage: eyeContourPhoto2.url,
+    image: assetUrl(eyeContourPhoto1.url),
+    hoverImage: assetUrl(eyeContourPhoto2.url),
     images: [
-      eyeContourPhoto1.url,
-      eyeContourPhoto2.url,
-      eyeContourPhoto3.url,
-      eyeContourPhoto4.url
+      assetUrl(eyeContourPhoto1.url),
+      assetUrl(eyeContourPhoto2.url),
+      assetUrl(eyeContourPhoto3.url),
+      assetUrl(eyeContourPhoto4.url)
     ],
     description: 'A refreshing eye gel that targets dark circles, puffiness, and fine lines around the delicate eye contour.',
     size: 'Default Title',
@@ -121,13 +122,13 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewsCount: 18,
     category: 'skincare',
-    image: soothingPhoto1.url,
-    hoverImage: soothingPhoto2.url,
+    image: assetUrl(soothingPhoto1.url),
+    hoverImage: assetUrl(soothingPhoto2.url),
     images: [
-      soothingPhoto1.url,
-      soothingPhoto2.url,
-      soothingPhoto3.url,
-      soothingPhoto4.url
+      assetUrl(soothingPhoto1.url),
+      assetUrl(soothingPhoto2.url),
+      assetUrl(soothingPhoto3.url),
+      assetUrl(soothingPhoto4.url)
     ],
     description: 'A deeply nourishing and soothing face cream designed to calm redness, restore natural barrier function, and provide long-lasting comfort.',
     size: 'Default Title',
@@ -144,13 +145,13 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviewsCount: 42,
     category: 'skincare',
-    image: purifyingPhoto1.url,
-    hoverImage: purifyingPhoto2.url,
+    image: assetUrl(purifyingPhoto1.url),
+    hoverImage: assetUrl(purifyingPhoto2.url),
     images: [
-      purifyingPhoto1.url,
-      purifyingPhoto2.url,
-      purifyingPhoto3.url,
-      purifyingPhoto4.url
+      assetUrl(purifyingPhoto1.url),
+      assetUrl(purifyingPhoto2.url),
+      assetUrl(purifyingPhoto3.url),
+      assetUrl(purifyingPhoto4.url)
     ],
     description: 'A deep-cleansing face gel that purifies pores and balances oil production for a clear, matte complexion.',
     size: 'Default Title',
@@ -167,13 +168,13 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewsCount: 27,
     category: 'bodycare',
-    image: bodyMilkPhoto1.url,
-    hoverImage: bodyMilkPhoto2.url,
+    image: assetUrl(bodyMilkPhoto1.url),
+    hoverImage: assetUrl(bodyMilkPhoto2.url),
     images: [
-      bodyMilkPhoto1.url,
-      bodyMilkPhoto2.url,
-      bodyMilkPhoto3.url,
-      bodyMilkPhoto4.url
+      assetUrl(bodyMilkPhoto1.url),
+      assetUrl(bodyMilkPhoto2.url),
+      assetUrl(bodyMilkPhoto3.url),
+      assetUrl(bodyMilkPhoto4.url)
     ],
     description: 'A lightweight yet deeply hydrating body milk that absorbs quickly to restore skin supple elasticity and radiance.',
     size: 'Default Title',
@@ -190,13 +191,13 @@ export const PRODUCTS: Product[] = [
     rating: 4.9,
     reviewsCount: 11,
     category: 'skincare',
-    image: lotionBottle.url,
-    hoverImage: lotionModel.url,
+    image: assetUrl(lotionBottle.url),
+    hoverImage: assetUrl(lotionModel.url),
     images: [
-      lotionBottle.url,
-      lotionModel.url,
-      lotionTexture.url,
-      lotionPackaging.url
+      assetUrl(lotionBottle.url),
+      assetUrl(lotionModel.url),
+      assetUrl(lotionTexture.url),
+      assetUrl(lotionPackaging.url)
     ],
     description: 'A gentle yet effective face lotion designed to effortlessly remove makeup while cleansing and refreshing your skin.',
     size: 'Default Title',
